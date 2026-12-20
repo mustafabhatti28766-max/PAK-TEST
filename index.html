@@ -1,5 +1,5 @@
 
-
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -24,7 +24,6 @@ body {
     box-sizing: border-box;
 }
 
-/* Main heading centred on every page */
 h2 {
     text-align: center;
 }
@@ -43,7 +42,6 @@ input[type="text"] {
     box-sizing: border-box;
 }
 
-/* Questions and MCQ page */
 .quizPage {
     text-align: left;
 }
@@ -79,7 +77,6 @@ input[type="text"] {
     margin-top: 18px;
 }
 
-/* Mobile layout */
 @media (max-width: 768px) {
     body {
         padding: 10px;
@@ -124,10 +121,17 @@ input[type="text"] {
         <input type="text" id="lname" placeholder="Last Name"><br>
         <input type="text" id="userClass" placeholder="Class"><br>
         <button onclick="startTest()">Start</button>
+        <button onclick="goHome()">Home</button>
     </div>
 </div>
 
 <script>
+
+// ===== HOME BUTTON =====
+
+function goHome() {
+    window.location.href = "https://testing-hub-ruddy.vercel.app/";
+}
 
 // ===== USER INFORMATION =====
 
@@ -314,7 +318,7 @@ function showResult() {
         '<h3>Percentage: ' + percent + '%</h3>' +
         '<p>' + msg + '</p>' +
         '<button onclick="showWrong()">Show Wrong Answers</button>' +
-        '<button onclick="location.reload()">Home</button>';
+        '<button onclick="goHome()">Home</button>';
 }
 
 // ===== WRONG ANSWERS PAGE =====
@@ -339,7 +343,7 @@ function showWrong() {
 
     html +=
         '<button onclick="showResult()">Back to Result</button>' +
-        '<button onclick="location.reload()">Home</button>';
+        '<button onclick="goHome()">Home</button>';
 
     document.getElementById("quizBox").className = "container";
     document.getElementById("quizBox").innerHTML = html;
